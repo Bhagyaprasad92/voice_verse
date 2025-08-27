@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voice Verse Chat</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      padding: 0;
+    }
+    section {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      border-bottom: 1px solid #ccc;
+    }
+    .chat-window {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      padding: 10px;
+    }
+    .input-area {
+      display: flex;
+      align-items: center;
+    }
+    .input-area input {
+      padding: 8px;
+      font-size: 16px;
+      border-radius: 5px;
+      margin-right: 5px;
+      border: 1px solid #aaa;
+    }
+    .chat-button {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sections -->
+  <section id="home">🏠 Home Section</section>
+  <section id="about">ℹ️ About Section</section>
+  <section id="contact">📞 Contact Section</section>
+
+  <!-- Chat Window -->
+  <section class="chat-window">
+    <button class="close">V-Chat</button>
+    <div class="chat">
+      <div class="model">
+        <p>Hi, how can I assist you today?</p>
+      </div>
+    </div>
+    <div class="input-area">
+      <input placeholder="Ask me anything..." type="text" id="chat-input">
+      <button onclick="handleCommand()">
+        <img src="assets/SEND.svg" alt="send">
+      </button>
+    </div>
+  </section>
+
+  <div class="chat-button">
+    <img src="assets/BOT.svg" alt="start chat">
+  </div>
+
+  <script>
+    function handleCommand() {
+      const input = document.getElementById("chat-input").value.toLowerCase();
+
+      if (input.includes("about")) {
+        document.getElementById("about").scrollIntoView({ behavior: "smooth" });
+      } else if (input.includes("home")) {
+        document.getElementById("home").scrollIntoView({ behavior: "smooth" });
+      } else if (input.includes("contact")) {
+        document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+      } else {
+        alert("I couldn't understand. Please type 'about', 'home', or 'contact'.");
+      }
+    }
+  </script>
+
+</body>
+</html>

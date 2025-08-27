@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="login-style.css">
+    <link rel="shortcut icon" href="assets/Logo.svg" type="image/x-icon">
+    <title>Login Verse</title>
+</head>
+<body>
+    <a href="https://front.codes/" class="logo" target="_blank"> </a>
+    <div class="section">
+        <div class="container">
+            <div class="row full-height justify-content-center">
+                <div class="col-12 text-center align-self-center py-5">
+                    <div class="section pb-5 pt-5 pt-sm-2 text-center">
+                        <h6 class="mb-0 pb-3"><span>Log In </span><span>Sign Up</span></h6>
+                        <input class="checkbox" type="checkbox" id="reg-log" name="reg-log" />
+                        <label for="reg-log"></label>
+                        <div class="card-3d-wrap mx-auto">
+                            <div class="card-3d-wrapper">
+                                <div class="card-front">
+                                    <div class="center-wrap">
+                                        <div class="section text-center">
+                                            <h4 class="mb-4 pb-3">Log In</h4>
+                                            <div class="form-group">
+                                                <input type="email" name="loginmail" class="form-style"
+                                                    placeholder="Your Email" id="loginmail" autocomplete="off" required>
+                                                <i class="input-icon uil uil-at"></i>
+                                            </div>
+                                            <div class="form-group mt-2">
+                                                <input type="password" name="loginpass" class="form-style"
+                                                    placeholder="Your Password" id="loginpass" autocomplete="off" required>
+                                                <i class="input-icon uil uil-lock-alt"></i>
+                                            </div>
+                                            
+                                            <button id="loginButton" onclick="loginUser()" class="btn mt-4">Login</button>
+                                            <p class="mb-0 mt-4 text-center"><a href="#" class="link" id="reset">Forgot your
+                                                    password?</a></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-back">
+                                    <div class="center-wrap">
+                                        <div class="section text-center">
+                                            <h4 class="mb-4 pb-3">Sign Up</h4>
+                                            <div class="form-group">
+                                                <input type="text" name="signupname" class="form-style"
+                                                    placeholder="Your Full Name" id="signupname" autocomplete="off">
+                                                <i class="input-icon uil uil-user"></i>
+                                            </div>
+                                            <div class="form-group mt-2">
+                                                <input type="email" name="signupmail" class="form-style"
+                                                    placeholder="Your Email" id="signupmail" autocomplete="off" required>
+                                                <i class="input-icon uil uil-at"></i>
+                                            </div>
+                                            <div class="form-group mt-2">
+                                                <input type="password" name="signuppass" class="form-style"
+                                                    placeholder="Your Password" id="signuppass" autocomplete="off" required>
+                                                <i class="input-icon uil uil-lock-alt"></i>
+                                            </div>
+                                            <button id="signUpButton" onclick="signUpUser()" class="btn mt-4">Sign Up</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+    
+        const firebaseConfig = {
+            apiKey: "AIzaSyBjdvtjRdQ8o8-mInCStI3ihznbmP5FnHo",
+            authDomain: "voice-verse-25.firebaseapp.com",
+            projectId: "voice-verse-25",
+            storageBucket: "voice-verse-25.appspot.com",
+            messagingSenderId: "798207751814",
+            appId: "1:798207751814:web:340db3b19e26de6e610307",
+            measurementId: "G-RSKYEZTRFW"
+        };
+    
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const auth = getAuth();
+    
+        // Add event listeners when the DOM is fully loaded
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('loginButton').addEventListener('click', loginUser);
+            document.getElementById('signUpButton').addEventListener('click', signUpUser);
+            document.getElementById('reset').addEventListener('click', resetPassword); // Add reset password listener
+        });
+    
+        async function loginUser() {
+            try {
+                const email = document.getElementById('loginmail').value.trim();
+                const password = document.getElementById('loginpass').value.trim();
+    
+                if (!email || !password) {
+                    alert('Please enter both email and password.');
+                    return;
+                }
+    
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                alert('User logged in successfully!');
+                console.log('Logged in:', userCredential.user);
+                // After successful login
+                localStorage.setItem("userEmail", email); // Replace with the actual user email
+                window.location.href = "index.html"; // Redirect to the home page
+    
+            } catch (error) {
+                alert('Error logging in: ' + error.message);
+                console.error('Log in error:', error);
+            }
+        }
+    
+        async function signUpUser() {
+            try {
+                const email = document.getElementById('signupmail').value.trim();
+                const password = document.getElementById('signuppass').value.trim();
+    
+                if (!email || !password) {
+                    alert('Please enter both email and password.');
+                    return;
+                }
+    
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                alert('User signed up successfully!');
+                console.log('Signed up:', userCredential.user);
+                document.getElementById('reg-log').checked = false;
+    
+            } catch (error) {
+                alert('Error signing up: ' + error.message);
+                console.error('Sign up error:', error);
+            }
+        }
+        async function resetPassword(event) {
+            event.preventDefault(); // Prevent the default form submission behavior
+    
+            const email = document.getElementById('loginmail').value.trim(); // Get the email value
+    
+            if (email) {
+                try {
+                    await sendPasswordResetEmail(auth, email);
+                    alert("Password reset email sent! Please check your inbox.");
+                } catch (error) {
+                    alert(`Error: ${error.message}`);
+                    console.error('Password reset error:', error);
+                }
+            } else {
+                alert("Please enter a valid email address.");
+            }
+        }
+    </script>
+    
+    
+    
+    
+</body>
+
+</html>

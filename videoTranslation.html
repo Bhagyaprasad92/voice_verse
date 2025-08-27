@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <!-- font awesome cdn -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css"/>
+    <link rel="shortcut icon" href="assets/Logo.svg" type="image/x-icon">
+    <title>Voice Verse</title>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="nav__header">
+          <div class="nav__logo">
+            <a href="#home" class="logo">
+              <img src="assets/Logo.svg" alt="logo" />
+              <span>Voice Verse</span>
+            </a>
+          </div>
+          <div class="nav__menu__btn" id="menu-btn">
+            <i class="ri-menu-line"></i>
+          </div>
+        </div>
+        <ul class="nav__links" id="nav-links">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="#service">Services</a></li>
+          <li><a href="#">Downloads</a></li>
+          <li><a href="#contact">Contact</a></li>
+          
+          <li>
+            <button class="btn" id="navLogin" onclick="window.location.href='login.html';">
+              <span><i class="ri-login-box-line" ></i></span>
+              Login
+            </button>
+            <button id="navLogoutButton" class="btn">Logout</button>
+          </li>
+        </ul>
+        <div class="nav__btns">
+          <!-- <button id="loginButton" class="btn" onclick="window.location.href='login.html';">
+            <span id="loginIcon"><i class="ri-login-box-line"></i></span>
+            <span id="loginText">Login</span>
+          </button> -->
+            <!-- Placeholder for the avatar -->
+            <div id="avatarContainer"></div>
+            <div class="email-tooltip">
+              <span id="userEmail"></span>
+            </div>
+            <button id="logoutButton" class="btn">Logout</button>
+        </div>
+        
+      </nav>
+      <div class="section__container header__container" id="home">
+        <div class="header__content">
+          <h2 class="section__header1">Real-Time<span> Video Translation</span></h2>
+          </section>
+        </div>
+      </div>
+    </header>
+    <div class="container">
+      <input type="text" class="input-field" placeholder="Enter URL Link" /><br />
+      <input type="file" class="input-field" /><br />
+      <button class="btn">Detect Language</button>
+      <span class="arrow">➡️</span>
+      <button class="btn">Target Language</button><br />
+      <button class="btn">Voice Cloning (Original Speaker)</button><br />
+      <button class="btn">Translate</button>
+
+    <section class="section__container service__container" id="service">
+      <p class="section__subheader">EXPLORE OUR OTHER SERVICES</p>
+      <h3 class="section__header">Cutting-edge technology at your fingertips - free, fast, reliable.</h3>
+      <div class="service__grid" style="grid-template-columns: repeat(2, 1fr);">
+        <a href="delivery.html" class="service__card">
+          <img src="assets/service-2.svg" alt="service" />
+          <h4>Text to Text translation</h4>
+          <p>Translate text instantly with speed and accuracy.</p>
+        </a>
+        <a href="quality.html" class="service__card">
+          <img src="assets/service-3.svg" alt="service" />
+          <h4>educational Library</h4>
+          <p>Access a vast collection of high-quality educational resources anytime.</p>
+        </a>
+        <a href="quality.html" class="service__card">
+          <img src="assets/service-4.svg" alt="service" />
+          <h4>Video summerizer</h4>
+          <p>Quickly generate concise summaries of videos with high accuracy.</p>
+        </a>
+        <a href="quality.html" class="service__card">
+          <img src="assets/service-5.svg" alt="service" />
+          <h4>Online Chat bot</h4>
+          <p>Engage in instant, high-quality quizzes for effective learning.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="download__container" id="contact">
+      <div class="section__container">
+        <div class="download__image">
+          <img src="assets/download.svg" alt="download" />
+        </div>
+        <div class="download__content">
+          <p class="section__subheader">Contact</p>
+          <h2 class="section__header">Get Started With us Today!</h2>
+          <p class="section__description">
+            Access premium services anytime, anywhere—translate audio, 
+            learn with online courses, explore digital textbooks, and more, all for free!
+          </p>
+          <div class="download__btn">
+            <button class="btn" onclick="window.location.href='mailto:sanjaydharmireddi2006@gmail.com'">Mail Us</button>
+            <button class="btn" onclick="window.location.href='tel:+91 79891 23887'" style="margin-left: 10px;">Call Us</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="section__container footer__container">
+        <div class="footer__col">
+          <div class="footer__logo">
+            <a href="#home" class="logo">
+              <img src="assets/Logo.svg" alt="logo" />
+              <span>Verse</span>
+            </a>
+          </div>
+          <p class="section__description">
+            Our mission is to bring premium services online,
+             including audio translation, educational courses, 
+             digital textbooks, and more—all available for free.
+          </p>
+          <ul class="footer__socials">
+            <li>
+              <a href="#"><i class="ri-instagram-fill"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="ri-facebook-fill"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="ri-twitter-fill"></i></a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>About</h4>
+          <ul class="footer__links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#service">Services</a></li>
+            <li><a href="index.html#menu">Guide</a></li>
+            <li><a href="index.html#about">About</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Guide Videos</h4>
+          <ul class="footer__links">
+            <li><a href="#about">Why Verse?</a></li>
+            <li><a href="#menu">Video Translator</a></li>
+            <li><a href="#menu">Chat</a></li>
+            <li><a href="#menu">E-Books</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bar">
+        Made with ❤️ by Team <b>EchoVerse</b>. All rights reserved.
+      </div>
+    </footer>
+    <section class="chat-window">
+      <button class="close">V-Chat</button>
+      <div class="chat">
+          <div class="model">
+              <p>Hi, how can I assist you Today?</p>
+          </div>
+          
+      </div>
+      <div class="input-area">
+          <input placeholder="Ask me anything..." type="text">
+          <button>
+              <img src="assets/SEND.svg" alt="send">
+          </button>
+      </div>
+  </section>
+
+  <div class="chat-button">
+      <img src="assets/BOT.svg" alt="start chat">
+  </div>
+
+  <script type="importmap">
+      {
+        "imports": {
+          "@google/generative-ai": "https://esm.run/@google/generative-ai"
+        }
+      }
+  </script>
+  
+  <script type="module" src="main.js"></script>
+
+    <div class="dot-cursor"></div>
+    <div class="dot-cursor"></div>
+    <script>
+      const cursor = document.querySelector(".dot-cursor");
+      const hoverElements = document.querySelectorAll(".hover-target");
+
+      document.addEventListener("mousemove", (e) => {
+      cursor.style.left = `${e.clientX}px`;
+      cursor.style.top = `${e.clientY}px`;
+  });
+
+  hoverElements.forEach(el => {
+      el.addEventListener("mouseover", () => cursor.classList.add("cursor-hover"));
+      el.addEventListener("mouseleave", () => cursor.classList.remove("cursor-hover"));
+  });
+</script>
+<script>
+        function openChat() {
+            document.getElementById("chatWindow").classList.add("open");
+        }
+
+        function closeChat() {
+            document.getElementById("chatWindow").classList.remove("open");
+        }
+
+        // Optional: Close chat when clicking outside
+        document.addEventListener("click", (e) => {
+            const chatWindow = document.getElementById("chatWindow");
+            if (!chatWindow.contains(e.target) && !e.target.closest(".btn2")) {
+                closeChat();
+            }
+        });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const avatarContainer = document.getElementById("avatarContainer");
+        const logoutButton = document.getElementById("logoutButton");
+    
+        // Check if the user is logged in (email stored in localStorage)
+        const userEmail = localStorage.getItem("userEmail");
+    
+        if (userEmail) {
+            // User is logged in
+    
+            // Get the first letter of the email
+            const firstLetter = userEmail.charAt(0).toUpperCase();
+    
+            // Create the avatar circle
+            const avatar = document.createElement("span");
+            avatar.className = "avatar-circle";
+            avatar.textContent = firstLetter;
+    
+            const emailTooltip = document.createElement("div");
+            emailTooltip.className = "email-tooltip";
+            emailTooltip.innerHTML = `<span>${userEmail}</span>`;
+
+            // Replace the avatar container with the avatar
+            avatarContainer.innerHTML = "";
+            avatarContainer.appendChild(avatar);
+            avatarContainer.appendChild(emailTooltip);
+    
+            // Hide the Login button if it exists
+            const loginButton = document.getElementById("loginButton");
+            if (loginButton) {
+                loginButton.remove(); // Remove the Login button from the DOM
+            }
+            
+            const getStarted = document.getElementById("getStarted");
+            if (getStarted) {
+                getStarted.remove(); // Remove the Login button from the DOM
+            }
+
+            const navLogin = document.getElementById("navLogin");
+            if (navLogin) {
+                navLogin.remove(); // Remove the Login button from the DOM
+            }
+            // Show the logout button
+            if (logoutButton) {
+                logoutButton.style.display = "inline-block";
+            }
+        } else {
+            // User is not logged in
+    
+            // Create the Login button
+            const loginButton = document.createElement("button");
+            loginButton.id = "loginButton";
+            loginButton.className = "btn";
+            loginButton.innerHTML = `
+                <span id="loginIcon"><i class="ri-login-box-line"></i></span>
+                <span id="loginText">Login</span>
+            `;
+            loginButton.onclick = function () {
+                window.location.href = "login.html";
+            };
+    
+            // Replace the avatar container with the Login button
+            avatarContainer.innerHTML = "";
+            avatarContainer.appendChild(loginButton);
+    
+            // Hide the logout button
+            if (logoutButton) {
+                logoutButton.style.display = "none";
+            }
+
+            if (navLogoutButton) {
+              navLogoutButton.style.display = "none";
+          }
+        }
+    
+        // Logout button functionality
+        if (logoutButton) {
+            logoutButton.addEventListener("click", function () {
+                // Clear the userEmail from localStorage
+                localStorage.removeItem("userEmail");
+    
+                // Refresh the page to update the UI
+                window.location.reload();
+            });
+        }
+
+        if (navLogoutButton) {
+          navLogoutButton.addEventListener("click", function () {
+              // Clear the userEmail from localStorage
+              localStorage.removeItem("userEmail");
+  
+              // Refresh the page to update the UI
+              window.location.reload();
+          });
+      }
+    });
+  </script>
+  
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
